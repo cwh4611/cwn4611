@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang='zh-Hant'><meta charset='utf-8'><title>IRR計算</title>
+<style>body{font-family:Arial;background:#F5F1E8;padding:30px}.card{background:#fff;padding:20px;border-radius:12px;max-width:700px;margin:20px auto;box-shadow:0 2px 8px #ccc}label{display:block;margin:8px}input{width:120px}h2{color:#6E8FA8}</style>
+<body><div class=card><h2>躉繳IRR</h2>
+<label>保費<input id=p value=1000000 type=number></label>
+<label>領回年<input id=y value=10 type=number></label>
+<label>領回金額<input id=f value=1300000 type=number></label>
+<button onclick="calc1()">計算</button><p id=o1></p></div>
+<div class=card><h2>分年繳IRR</h2>
+<label>繳費年期<input id=n value=10 type=number></label>
+<label>年繳保費<input id=a value=100000 type=number></label>
+<label>領回年<input id=ry value=10 type=number></label>
+<label>領回金額<input id=rf value=1300000 type=number></label>
+<button onclick="calc2()">計算</button><p id=o2></p></div>
+<script>
+function irr(cf){let r=.1;for(let k=0;k<100;k++){let f=0,d=0;for(let t=0;t<cf.length;t++){f+=cf[t]/(1+r)**t;d+=-t*cf[t]/(1+r)**(t+1);}let nr=r-f/d;if(Math.abs(nr-r)<1e-10)break;r=nr;}return r;}
+function calc1(){let premium=+document.getElementById('p').value;let y=+document.getElementById('y').value;let f=+document.getElementById('f').value;let r=(f/premium)**(1/y)-1;o1.innerHTML='淨報酬:'+(f-premium).toLocaleString()+'<br>IRR:'+(r*100).toFixed(3)+'%';}
+function calc2(){let n=+document.getElementById('n').value,a=+document.getElementById('a').value,ry=+document.getElementById('ry').value,rf=+document.getElementById('rf').value;let cf=[0];for(let i=1;i<=Math.max(n,ry+1);i++){cf[i]=0;if(i<=n)cf[i]-=a;if(i==ry+1)cf[i]+=rf;}let net=rf-n*a;o2.innerHTML='淨報酬:'+net.toLocaleString()+'<br>IRR:'+(irr(cf)*100).toFixed(3)+'%';}
+calc1();calc2();
+</script></body></html>
